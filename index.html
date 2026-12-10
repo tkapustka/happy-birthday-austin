@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday Austin! · Luxury on the Green</title>
+  <meta name="description" content="Logo options for Luxury on the Green, Galena, IL." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #074926;
+      --green-dark: #044925;
+      --gold: #ccab2c;
+      --bg: #e2e2e2;
+      --radius: 25px;
+      --gap: 48px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--green);
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 1354px;
+      margin: 0 auto;
+      padding: 56px 0 48px;
+      width: calc(100% - 86px);
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap);
+    }
+    img { display: block; max-width: 100%; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 643px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 64px 40px;
+      isolation: isolate;
+    }
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: url("assets/hero.png") center / cover no-repeat;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: rgba(255, 255, 255, 0.74);
+    }
+    .hero h1 {
+      font-weight: 400;
+      font-size: clamp(36px, 5vw, 72px);
+      letter-spacing: 0.05em;
+      line-height: 1.2;
+    }
+    .hero__intro {
+      font-size: clamp(18px, 2.2vw, 32px);
+      letter-spacing: 0.05em;
+      color: var(--green-dark);
+      max-width: 1184px;
+      margin-top: 18px;
+      line-height: 1.2;
+    }
+    .hero__name {
+      font-weight: 400;
+      font-size: clamp(30px, 5vw, 72px);
+      letter-spacing: 0.05em;
+      margin-top: clamp(48px, 7vw, 100px);
+      line-height: 1.2;
+    }
+    .hero__place {
+      font-weight: 300;
+      font-size: clamp(20px, 2.6vw, 37px);
+      letter-spacing: 0.5em;
+      margin-right: -0.5em; /* balance trailing letter-spacing */
+      margin-top: 8px;
+    }
+
+    /* Example signs */
+    .signs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+      margin-top: -8px;
+    }
+    .sign {
+      position: relative;
+      aspect-ratio: 428 / 412;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .sign img {
+      position: absolute;
+      max-width: none;
+      height: auto;
+    }
+    /* Crops matched to the Figma masks */
+    .sign--1 img { width: 115.89%; left: -10.05%; top: -7.28%; }
+    .sign--2 img { width: 120.56%; left: -10.28%; top: -7.28%; }
+    .sign--3 img { width: 115.19%; left: -10.05%; top: -3.16%; }
+
+    /* Colors */
+    .colors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+    }
+    .swatch {
+      height: 275px;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: flex-end;
+      padding: 0 0 18px 37px;
+      color: #f5f5f5;
+      font-weight: 300;
+      font-size: 35px;
+    }
+    .swatch--green { background: var(--green); }
+    .swatch--gold { background: var(--gold); }
+
+    /* Logo options */
+    .option {
+      background: #fff;
+      border-radius: var(--radius);
+      min-height: 470px;
+      padding: 25px 22px 40px;
+      display: flex;
+      flex-direction: column;
+    }
+    .option h2 {
+      font-weight: 300;
+      font-size: 35px;
+      color: #000;
+    }
+    .option__art {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(40px, 20vw, 295px);
+      padding-top: 10px;
+    }
+    .option__art img { height: auto; }
+
+    footer {
+      background: var(--green-dark);
+      color: #fff;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    @media (max-width: 800px) {
+      main { width: calc(100% - 32px); padding-top: 16px; --gap: 24px; }
+      .hero { min-height: 0; padding: 48px 20px; }
+      .signs { grid-template-columns: 1fr; gap: 16px; }
+      .colors { gap: 16px; }
+      .swatch { height: 160px; font-size: 22px; padding-left: 20px; }
+      .option { min-height: 0; }
+      .option h2 { font-size: 24px; }
+      .option__art { padding: 24px 0 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <h1>Happy Birthday Austin!</h1>
+      <p class="hero__intro">Only a few months late :) This site entitles you to a indoor sign and a few promotional items with your new logo for Luxury on the Green.</p>
+      <p class="hero__name">LUXURY ON THE GREEN</p>
+      <p class="hero__place">GALENA, IL</p>
+    </section>
+
+    <section class="signs" aria-label="Example indoor signs">
+      <div class="sign sign--1"><img src="assets/sign-1.png" alt="Example sign: Midori" /></div>
+      <div class="sign sign--2"><img src="assets/sign-2.png" alt="Example sign: Blue Bolt" /></div>
+      <div class="sign sign--3"><img src="assets/sign-3.png" alt="Example sign: Lily's Retro Revival" /></div>
+    </section>
+
+    <section class="colors" aria-label="Brand colors">
+      <div class="swatch swatch--green">#074926</div>
+      <div class="swatch swatch--gold">#CCAB2C</div>
+    </section>
+
+    <section class="option">
+      <h2>Option A</h2>
+      <div class="option__art"><img src="assets/option-a.png" alt="Logo option A" style="width:893px" /></div>
+    </section>
+    <section class="option">
+      <h2>Option B</h2>
+      <div class="option__art"><img src="assets/option-b.png" alt="Logo option B" style="width:320px" /></div>
+    </section>
+    <section class="option">
+      <h2>Option C</h2>
+      <div class="option__art"><img src="assets/option-c.png" alt="Logo option C" style="width:340px" /></div>
+    </section>
+    <section class="option">
+      <h2>Option D</h2>
+      <div class="option__art"><img src="assets/option-d.png" alt="Logo option D" style="width:331px" /></div>
+    </section>
+    <section class="option">
+      <h2>Option E</h2>
+      <div class="option__art"><img src="assets/option-e.png" alt="Logo option E" style="width:263px" /></div>
+    </section>
+    <section class="option">
+      <h2>Option F</h2>
+      <div class="option__art"><img src="assets/option-f.png" alt="Logo option F" style="width:546px" /></div>
+    </section>
+    <section class="option">
+      <h2>Option G</h2>
+      <div class="option__art">
+        <img src="assets/option-g-1.png" alt="Logo option G, with Illinois outline" style="width:366px" />
+        <img src="assets/option-g-2.png" alt="Logo option G, compact vertical version" style="width:135px" />
+      </div>
+    </section>
+  </main>
+
+  <footer>© Visibly Vector 2027</footer>
+</body>
+</html>
