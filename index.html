@@ -167,6 +167,18 @@
       font-size: 12px;
     }
 
+    /* Scroll reveal (only when JS runs and motion is allowed) */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+      transition-delay: var(--delay, 0s);
+    }
+    .js .reveal.is-visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
     @media (max-width: 800px) {
       main { width: calc(100% - 32px); padding-top: 16px; --gap: 24px; }
       .hero { min-height: 0; padding: 48px 20px; }
@@ -176,6 +188,9 @@
       .option { min-height: 0; }
       .option h2 { font-size: 24px; }
       .option__art { padding: 24px 0 0; }
+      .option__art--pair { flex-direction: column; gap: 40px; }
+      .option__art--pair img:first-child { width: min(300px, 100%) !important; }
+      .option__art--pair img:last-child { width: 110px !important; }
     }
   </style>
 </head>
@@ -226,7 +241,7 @@
     </section>
     <section class="option">
       <h2>Option G</h2>
-      <div class="option__art">
+      <div class="option__art option__art--pair">
         <img src="assets/option-g-1.png" alt="Logo option G, with Illinois outline" style="width:366px" />
         <img src="assets/option-g-2.png" alt="Logo option G, compact vertical version" style="width:135px" />
       </div>
@@ -234,5 +249,33 @@
   </main>
 
   <footer>© Visibly Vector 2027</footer>
+
+  <script>
+    (function () {
+      if (!('IntersectionObserver' in window)) return;
+      document.documentElement.classList.add('js');
+      var targets = document.querySelectorAll(
+        '.hero > *:not(.hero__bg), .sign, .swatch, .option'
+      );
+      // Stagger items that sit side by side or in sequence
+      [['.hero > *:not(.hero__bg)', 0.12], ['.sign', 0.12], ['.swatch', 0.12]].forEach(function (g) {
+        document.querySelectorAll(g[0]).forEach(function (el, i) {
+          el.style.setProperty('--delay', (i * g[1]) + 's');
+        });
+      });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-visible');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+      targets.forEach(function (el) {
+        el.classList.add('reveal');
+        io.observe(el);
+      });
+    })();
+  </script>
 </body>
 </html>
